@@ -49,8 +49,6 @@ flowchart TD
     DIM_UNI -->|FK_UNIDADE| FATO
 ```
 
-Medidas da tabela fato: `QUANTIDADE_PRODUCAO`, `QUANTIDADE_CONTIDO`, `QUANTIDADE_VENDA`, `VALOR_VENDA`.
-
 ## 4. Camadas e Tecnologias
 
 ```mermaid
@@ -72,9 +70,9 @@ flowchart TD
 | Camada | Componente | Responsabilidade |
 |--------|-----------|------------------|
 | Origem | `data/Producao_Beneficiada.csv` | Dados brutos extraídos do portal dados.gov.br (ANM) |
-| Integração | `src/anuario_mineral_brasileiro.py` | Orquestra leitura, transformação e carga |
+| Integração | `src/anuario_mineral_brasileiro.py` | Orquestra leitura, transformação e carga (ETL) |
 | Integração | `src/config/env.py` | Carrega variáveis de ambiente do `.env.local` |
-| Integração | `src/utils/transform.py` | Converte valores no padrão brasileiro para `float` |
+| Integração | `src/utils/transform.py` | Funções gerais de transformação |
 | Integração | `src/utils/map_data.py` | De-para das dados |
 | Integração | `src/utils/map_sql.py` | INSERTs e SELECTs SQL Reutilizáveis |
 | Integração | `src/db/maneger.py` | Camada de acesso ao banco |
