@@ -19,19 +19,19 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["1. Ler .env.local"] --> B["2. Conectar ao MySQL"]
-    B --> C["3. Ler CSV (ISO-8859-1)"]
-    C --> D["4. converter_float()"]
-    D --> E["5. Carregar dimensões"]
-    E --> F["6. Carregar fato"]
-    F --> G["7. Dados prontos p/ Power BI"]
+    B --> C["3. Ler CSV"]
+    C --> D["4. Transformação/Normalização dos Dados"]
+    D --> E["5. Carregar Dimensões"]
+    E --> F["6. Carregar Fato"]
+    F --> G["7. Disponibilização dos dados"]
 ```
 
 Dimensões carregadas no passo 5:
 
-- `DIM_CALENDAR` — um registro por ano distinto;
-- `DIM_LOCALIDADE` — um registro por UF (estado + região);
-- `DIM_SUBSTANCIA_MINERAL` — um registro por substância mineral;
-- `DIM_UNIDADE_MEDIDA` — um registro por unidade (descrição + fator kg).
+- `DIM_CALENDAR` — granularidade por ano;
+- `DIM_LOCALIDADE` — granularidade por estado/UF;
+- `DIM_SUBSTANCIA_MINERAL` — granulidaridade por substância mineral;
+- `DIM_UNIDADE_MEDIDA` — granularidade por unidade de medida.
 
 ## 3. Modelo Dimensional (Star Schema)
 
@@ -75,9 +75,9 @@ flowchart TD
 | Integração | `src/anuario_mineral_brasileiro.py` | Orquestra leitura, transformação e carga |
 | Integração | `src/config/env.py` | Carrega variáveis de ambiente do `.env.local` |
 | Integração | `src/utils/transform.py` | Converte valores no padrão brasileiro para `float` |
-| Integração | `src/utils/map_data.py` | Mapeia UF→Estado/Região e unidades de medida |
-| Integração | `src/utils/map_sql.py` | Centraliza INSERTs e SELECTs SQL |
-| Integração | `src/db/maneger.py` | Camada de acesso ao banco (conexão, `execute`, `query`) |
+| Integração | `src/utils/map_data.py` | De-para das dados |
+| Integração | `src/utils/map_sql.py` | INSERTs e SELECTs SQL Reutilizáveis |
+| Integração | `src/db/maneger.py` | Camada de acesso ao banco |
 | Dados | `docs/Modelagem.sql` | DDL do Star Schema no MySQL |
 | Dados | MySQL 8.0 (Docker) | Armazena dimensões e fato |
 | Infraestrutura | `docker/docker-compose.yml` | Provisiona o MySQL com volume persistente |
