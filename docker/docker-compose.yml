@@ -3,11 +3,10 @@ services:
     image: mysql:8.0
     container_name: mysql_anuario
     environment:
-      MYSQL_ROOT_PASSWORD: 'root'  # Senha vazia
-      MYSQL_DATABASE: AnuarioMineralBrasileiro
-      MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-AnuarioMineralBrasileiro}
     ports:
-      - "3306:3306"
+      - "${MYSQL_PORTS:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     command: 
